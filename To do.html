@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do Task Manager</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, lightcyan, powderblue);
+      margin: 0;
+      padding: 0;
+      color: darkslategray;
+    }
+
+    .container {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: 40px auto;
+      background-color: lightblue;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px gray;
+    }
+
+    h1.main-heading {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 36px;
+      color: navy;
+    }
+
+    .task-form {
+      background-color: aliceblue;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px lightgray;
+    }
+
+    .task-form h2 {
+      margin-top: 0;
+      color: darkslategray;
+    }
+
+    .task-form input,
+    .task-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid lightgray;
+      border-radius: 8px;
+      font-size: 16px;
+      background-color: white;
+      color: black;
+    }
+
+    .task-form button {
+      padding: 12px 24px;
+      background-color: deepskyblue;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .task-form button:hover {
+      background-color: dodgerblue;
+    }
+
+    .task-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .task-card {
+      width: 300px;
+      padding: 20px;
+      border-radius: 12px;
+      color: black;
+      background-color: lightsteelblue;
+      box-shadow: 0 4px 12px lightgray;
+    }
+
+    .task-card.yellow {
+      background-color: lightsteelblue;
+    }
+
+    .task-card.blue {
+      background-color: paleturquoise;
+    }
+
+    .task-card.green {
+      background-color: lightgreen;
+    }
+
+    .task-card h3 {
+      margin-top: 0;
+    }
+
+    .task-card p {
+      font-size: 15px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+
+    .btn-group button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .in-progress-btn {
+      background-color: skyblue;
+      color: black;
+    }
+
+    .in-progress-btn:hover {
+      background-color: lightskyblue;
+    }
+
+    .complete-btn {
+      background-color: mediumseagreen;
+      color: white;
+    }
+
+    .complete-btn:hover {
+      background-color: seagreen;
+    }
+
+    .status-label {
+      font-size: 14px;
+      display: block;
+      margin-top: 5px;
+      font-weight: normal;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="main-heading">To-Do Task Manager</h1>
+
+    <div class="task-form">
+      <h2>Add Task</h2>
+      <input type="text" id="taskName" placeholder="Enter Task Name..." />
+      <textarea id="taskDesc" placeholder="Enter Task Description..."></textarea>
+      <button onclick="addTask()">Submit</button>
+    </div>
+
+    <div class="task-list" id="taskList">
+      <!-- Tasks will appear here -->
+    </div>
+  </div>
+
+  <script>
+    const taskList = document.getElementById('taskList');
+
+    function addTask() {
+      const taskName = document.getElementById('taskName').value.trim();
+      const taskDesc = document.getElementById('taskDesc').value.trim();
+
+      if (taskName === '' || taskDesc === '') {
+        alert("Please fill in both fields.");
+        return;
+      }
+
+      const taskCard = document.createElement('div');
+      taskCard.classList.add('task-card', 'yellow');
+
+      taskCard.innerHTML = `
+        <h3>${taskName}
+          <span class="status-label">Status: Pending</span>
+        </h3>
+        <p>${taskDesc}</p>
+        <div class="btn-group">
+          <button class="in-progress-btn" onclick="markInProgress(this)">In-progress</button>
+          <button class="complete-btn" onclick="markComplete(this)">Complete</button>
+        </div>
+      `;
+
+      taskList.appendChild(taskCard);
+
+      // Reset input fields
+      document.getElementById('taskName').value = '';
+      document.getElementById('taskDesc').value = '';
+    }
+
+    function markInProgress(button) {
+      const card = button.closest('.task-card');
+      card.classList.remove('yellow', 'green');
+      card.classList.add('blue');
+      card.querySelector('.status-label').textContent = 'Status: In-Progress';
+    }
+
+    function markComplete(button) {
+      const card = button.closest('.task-card');
+      card.classList.remove('yellow', 'blue');
+      card.classList.add('green');
+      card.querySelector('.status-label').textContent = 'Status: Complete';
+    }
+  </script>
+</body>
+</html>
